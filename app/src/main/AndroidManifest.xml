@@ -2,6 +2,49 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Required for Health Connect SDK -->
+    <uses-permission android:name="android.health.connect.ReadHealthData" />
+    <uses-permission android:name="android.health.connect.WriteHealthData" />
+    <!-- Read and write specific data types -->
+    <uses-permission android:name="android.health.connect.READ_ACTIVE_CALORIES_BURNED"/>
+    <uses-permission android:name="android.health.connect.READ_BASAL_METABOLIC_RATE"/>
+    <uses-permission android:name="android.health.connect.READ_BLOOD_GLUCOSE"/>
+    <uses-permission android:name="android.health.connect.READ_BLOOD_PRESSURE"/>
+    <uses-permission android:name="android.health.connect.READ_BODY_FAT"/>
+    <uses-permission android:name="android.health.connect.READ_BODY_TEMPERATURE"/>
+    <uses-permission android:name="android.health.connect.READ_BONE_MASS"/>
+    <uses-permission android:name="android.health.connect.READ_CERVICAL_MUCUS"/>
+    <uses-permission android:name="android.health.connect.READ_CYCLING_PEDALING_CADENCE"/>
+    <uses-permission android:name="android.health.connect.READ_DISTANCE"/>
+    <uses-permission android:name="android.health.connect.READ_ELEVATION_GAINED"/>
+    <uses-permission android:name="android.health.connect.READ_EXERCISE"/>
+    <uses-permission android:name="android.health.connect.READ_FLOORS_CLIMBED"/>
+    <uses-permission android:name="android.health.connect.READ_HEART_RATE"/>
+    <uses-permission android:name="android.health.connect.READ_HEART_RATE_VARIABILITY"/>
+    <uses-permission android:name="android.health.connect.READ_HEIGHT"/>
+    <uses-permission android:name="android.health.connect.READ_HYDRATION"/>
+    <uses-permission android:name="android.health.connect.READ_LEAN_BODY_MASS"/>
+    <uses-permission android:name="android.health.connect.READ_MENSTRUATION_FLOW"/>
+    <uses-permission android:name="android.health.connect.READ_MENSTRUATION_PERIOD"/>
+    <uses-permission android:name="android.health.connect.READ_NUTRITION"/>
+    <uses-permission android:name="android.health.connect.READ_OVULATION_TEST"/>
+    <uses-permission android:name="android.health.connect.READ_OXYGEN_SATURATION"/>
+    <uses-permission android:name="android.health.connect.READ_POWER"/>
+    <uses-permission android:name="android.health.connect.READ_RESPIRATORY_RATE"/>
+    <uses-permission android:name="android.health.connect.READ_RESTING_HEART_RATE"/>
+    <uses-permission android:name="android.health.connect.READ_SEXUAL_ACTIVITY"/>
+    <uses-permission android:name="android.health.connect.READ_SLEEP"/>
+    <uses-permission android:name="android.health.connect.READ_SPEED"/>
+    <uses-permission android:name="android.health.connect.READ_STEPS_CADENCE"/>
+    <uses-permission android:name="android.health.connect.READ_STEPS"/>
+    <uses-permission android:name="android.health.connect.READ_TOTAL_CALORIES_BURNED"/>
+    <uses-permission android:name="android.health.connect.READ_VO2_MAX"/>
+    <uses-permission android:name="android.health.connect.READ_WEIGHT"/>
+    <uses-permission android:name="android.health.connect.READ_WHEELCHAIR_PUSHES"/>
+    <!-- Add more specific data type permissions as needed -->
+
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -11,6 +54,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.HealthConnect">
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -18,8 +62,11 @@
             android:theme="@style/Theme.HealthConnect">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Intent filter to capture Health Connect permission result -->
+            <intent-filter>
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
             </intent-filter>
         </activity>
     </application>
